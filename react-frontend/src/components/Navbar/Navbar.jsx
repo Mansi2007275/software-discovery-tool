@@ -17,9 +17,15 @@ function NavBar() {
         <Link to="/"><img className="image-12" src={sdtLogo} alt="Software Discovery Tool Logo" /></Link>
       </div>
       <div className="navbar">
-        <div className="menu-icon" onClick={toggleMenu}>
+        <button
+          type="button"
+          className="menu-icon bg-transparent border-0 p-0 text-inherit"
+          onClick={toggleMenu}
+          aria-label={isOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={isOpen}
+        >
           {isOpen ? <FaTimes /> : <FaBars />}
-        </div>
+        </button>
         <nav className={`navbar-links ${isOpen ? 'active' : ''}`}>
           <Link to="/" className="navbar-link poppins-bold-black-20px hover:text-[#044FC0]">Home</Link>
           <Link to="/faq" className="navbar-link poppins-bold-black-20px hover:text-[#044FC0]">FAQ</Link>
