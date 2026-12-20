@@ -243,7 +243,7 @@ app.get(['/searchPackages', '/sdt/searchPackages'], async (req, res) => {
     return res.status(400).json({ error: 'Invalid page_number' });
   }
 
-  if (isNaN(limit) || limit <= 0) {
+  if (Number.isNaN(limit) || limit <= 0) {
     return res.status(400).json({ error: 'Invalid limit' });
   }
 
