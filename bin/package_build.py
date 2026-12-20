@@ -119,7 +119,7 @@ def clefos():
         except Exception as e:
             print("Couldn't pull. Error: ", str(e))
         else:
-            ref_data = re.findall(r"<a href=\"(.*\.rpm)\">.*<\/a>", data)
+            ref_data = re.findall(r'<a href="([^"\n]*\.rpm)">[^<\n]*</a>', data)
             results.extend(ref_data)
     DATA = open(file_name, 'w')
     DATA.write('[')
