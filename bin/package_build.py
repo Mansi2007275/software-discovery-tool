@@ -125,7 +125,7 @@ def clefos():
     DATA.write('[')
     for result in results:
         result = re.sub(r'\.el.*', '', result)
-        pkg = re.search(r'([\w+\-]+)-([\w\-\.]+)', result)
+        pkg = re.search(r'([\w+]+(?:-[\w+]+)*)-([\w.\-]+)', result)
         each_pkg = f'"packageName": "{pkg.group(1)}","version": "{pkg.group(2)}"'
         each_pkg = '{' + each_pkg + '},'
         DATA.write(each_pkg + '\n')
