@@ -11,7 +11,11 @@ const normalizeApiBaseUrl = (rawUrl) => {
   if (!trimmedUrl || trimmedUrl === 'undefined' || trimmedUrl === 'null') {
     return DEFAULT_API_BASE_URL;
   }
-  return trimmedUrl.replace(/\/+$/, '');
+  let end = trimmedUrl.length;
+  while (end > 0 && trimmedUrl[end - 1] === '/') {
+    end--;
+  }
+  return trimmedUrl.slice(0, end);
 };
 
 function SearchBar({ onSearchPerformed }) {
