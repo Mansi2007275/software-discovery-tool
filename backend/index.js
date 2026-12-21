@@ -237,7 +237,7 @@ app.get(['/searchPackages', '/sdt/searchPackages'], async (req, res) => {
   const searchDescription = req.query.search_description === 'true';
   const searchBitFlag = req.query.search_bit_flag || '0';
   const pageNumber = parseInt(req.query.page_number || '0');
-  const limit = Math.min(parseInt(req.query.limit || MAX_RECORDS_TO_SEND), 500); // Max 500 for safety
+  const limit = Math.min(Number.parseInt(req.query.limit || MAX_RECORDS_TO_SEND), 500); // Max 500 for safety
 
   if (isNaN(pageNumber) || pageNumber < 0) {
     return res.status(400).json({ error: 'Invalid page_number' });
