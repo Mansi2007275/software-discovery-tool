@@ -236,7 +236,7 @@ app.get(['/searchPackages', '/sdt/searchPackages'], async (req, res) => {
   const exactMatch = req.query.exact_match === 'true';
   const searchDescription = req.query.search_description === 'true';
   const searchBitFlag = req.query.search_bit_flag || '0';
-  const pageNumber = parseInt(req.query.page_number || '0');
+  const pageNumber = Number.parseInt(req.query.page_number || '0');
   const limit = Math.min(parseInt(req.query.limit || MAX_RECORDS_TO_SEND), 500); // Max 500 for safety
 
   if (isNaN(pageNumber) || pageNumber < 0) {
